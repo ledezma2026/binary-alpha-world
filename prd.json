@@ -1,0 +1,285 @@
+{
+  "project_metadata": {
+    "project_name": "salon-booking-system",
+    "project_category": "Landing Page",
+    "description": "Modern, luxurious, glassmorphic landing page for a beauty salon. All essential sections on a single, smooth-scrolling page. High-end feel, bold typography, gold accents. Emphasis on services, portfolio, and easy booking.",
+    "core_purpose": "Showcase beauty salon and generate bookings.",
+    "target_audience": "Beauty salon clients seeking luxury, style, and convenience.",
+    "key_features": [
+      "Hero with CTA",
+      "Services overview",
+      "About the salon",
+      "Gallery/portfolio images",
+      "Pricing scroller",
+      "Client testimonials",
+      "Contact/booking form",
+      "Footer navigation"
+    ]
+  },
+  "frontend": {
+    "pages": [
+      {
+        "page_name": "Home",
+        "route": "/",
+        "show_in_nav": true,
+        "nav_order": 1,
+        "purpose": "Main marketing and lead-gen page.",
+        "description": "Single luxury landing page for salon with one-column scroll: hero (gradient overlay, CTA), services (card grid), about (photo+desc), gallery (portfolio images), pricing (scroll cards), testimonials (carousel), booking/contact (form \u0026 address), footer. Glass panels, gold accent, rich gradients, hi-res photo sections, all content aligned to minimalist luxury. Navbar sticky top. Animations on scroll and hover for cards/buttons. Form fields validated client-side.",
+        "sections": [
+          "Header",
+          "HeroSection",
+          "ServicesSection",
+          "AboutUsSection",
+          "GallerySection",
+          "PricingSection",
+          "TestimonialsSection",
+          "BookingContactSection",
+          "Footer"
+        ],
+        "content_notes": "All key sections (hero, services, about, gallery, pricing, testimonials, booking/contact, footer) in vertical scroll. Anchor links for jumping. Gallery, testimonials, pricing use carousels/sliders. No backend, contact form simulates submit. All sections mobile responsive, image assets must be royalty-free or placeholder. All interactions/animations via Framer Motion and Tailwind v4. Strict minimalist luxury aesthetic. Single-page app only.",
+        "data_needs": [
+          "Placeholder images for hero, staff, gallery, testimonial users",
+          "List of services, pricing",
+          "Testimonial text and user info"
+        ],
+        "is_protected": false
+      }
+    ],
+    "navigation": {
+      "type": "navbar",
+      "position": "top-fixed",
+      "style": "glassmorphic horizontal nav",
+      "has_logo": true,
+      "has_search": false,
+      "extra_items": [
+        "Book Now CTA"
+      ],
+      "links": [
+        {
+          "label": "Services",
+          "route": "#services"
+        },
+        {
+          "label": "About Us",
+          "route": "#about"
+        },
+        {
+          "label": "Gallery",
+          "route": "#gallery"
+        },
+        {
+          "label": "Pricing",
+          "route": "#pricing"
+        },
+        {
+          "label": "Contact",
+          "route": "#contact"
+        }
+      ]
+    },
+    "theme": {
+      "design_dna": "GLASSMORPHISM",
+      "color_scheme": "dark/glass gold accent",
+      "primary_color": "#FFFFFF",
+      "secondary_color": "#15131C",
+      "accent_color": "#FFD700",
+      "font_family": "Plus Jakarta Sans",
+      "font_type": "sans-serif",
+      "border_radius": "20px",
+      "shadow_style": "deep shadow/glass blur",
+      "animation_style": "smooth glass blur, fade slide-in, hover glow",
+      "interaction_style": "Framer Motion transitions, click feedback, sticky nav"
+    },
+    "components": [
+      {
+        "component_name": "Header",
+        "type": "header",
+        "description": "Glassmorphic sticky transparent header, horizontal flexbox, logo left, right nav links (jump to sections). High z-index, 20px top/bottom padding, Plus Jakarta Sans bold nav. Desktop: spacing-8, Mobile: spacing-4, pure white icon/logo, nav links golden active glow, subtle fade-in on load, slide-in nav on mobile (icon toggle).",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Top navigation with smooth scroll to sections.",
+        "props": [
+          "nav_links"
+        ]
+      },
+      {
+        "component_name": "HeroSection",
+        "type": "section",
+        "description": "Full-viewport glass panel with blurred bg, vertical flexbox, rich gradient overlay, left-aligned: large headline (white, bold, 5xl), subheadline (lux gold, semibold), pill-shaped primary CTA button (Book Appointment, glowing shadow, hover scale). Right: elegant photo, soft-light effect. Responsive: stacks below md. 3rem padding sides.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Immediate capture, drive to booking.",
+        "props": [
+          "headline",
+          "subheadline",
+          "cta_text",
+          "cta_link",
+          "image"
+        ]
+      },
+      {
+        "component_name": "ServicesSection",
+        "type": "section",
+        "description": "Glass panel, grid display (2-3 col), each service in card: icon (golden), title (semibold), short desc (gray-200), pill secondary CTA (View Pricing). Cards hover-up with shadow pulse. 2rem gap, 40px radius, fade-in staggered anim.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Showcase salon services.",
+        "props": [
+          "services"
+        ]
+      },
+      {
+        "component_name": "AboutUsSection",
+        "type": "section",
+        "description": "Wide glass panel, flex-row md-up, column sm. Left: staff/group photo (rounded-xl, shadow), right: salon description, headline (lux semibold), subline, list of highlights with golden check marks. 2xl/4xl sizes for text. Fade-up on scroll.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Introduce salon \u0026 ethos.",
+        "props": [
+          "photo",
+          "headline",
+          "description",
+          "highlights"
+        ]
+      },
+      {
+        "component_name": "GallerySection",
+        "type": "section",
+        "description": "Wide glassmorphic gallery with 2xl grid (3-4 cols), images with rounded-xl, 12px gap, hover-enlarge/blur effect. Each image: caption overlay bottom (gold, xs, bg blur). Carousel behavior on mobile. Anim: fade/staggered.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Showcase portfolio results.",
+        "props": [
+          "images"
+        ]
+      },
+      {
+        "component_name": "PricingSection",
+        "type": "section",
+        "description": "Centered glass panel, single-row scrollable cards (horizontal snap), each price card: title (service), price (big, gold), brief details, rounded corners, inner glass shadow, CTA mini-button. Subtle up-glow hover. Padding-x:12, py:6. Anim: sliding snap-in.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Display treatment pricing.",
+        "props": [
+          "pricing"
+        ]
+      },
+      {
+        "component_name": "TestimonialsSection",
+        "type": "section",
+        "description": "Horiz flex carousel, 2 per view on desktop, single on mobile. Each testimonial: glass card, user photo (circle, gold border), name (semibold), 5-star icon row, quote (italic, gray-200). Smooth framer-motion slide. Shadow accent, 28px radius.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Build trust via reviews.",
+        "props": [
+          "testimonials"
+        ]
+      },
+      {
+        "component_name": "BookingContactSection",
+        "type": "section",
+        "description": "Glassmorphic centered card, vertical flex, form: name, email, phone, service select (pre-filled), message box, gold submit button (hover state). Left: minimalist map pin + salon address. Right: form. Responsive stacks. Required star for mandatory fields, error highlights, shake on validation fail. Padding-y:12, grid gap:6.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Collect leads/bookings.",
+        "props": [
+          "onSubmit"
+        ]
+      },
+      {
+        "component_name": "Footer",
+        "type": "footer",
+        "description": "Edge-to-edge glass strip, horizontal flex, logo left, nav links (sm), contact info (right), copyright line. 0.5rem border-top, small gold text accent, subtle drop-shadow. Back-to-top button pill on right (gold hover effect).",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Persistent nav + info.",
+        "props": [
+          "footer_links"
+        ]
+      }
+    ],
+    "layout": {
+      "has_header": true,
+      "has_footer": true,
+      "has_sidebar": false,
+      "max_width": "1440px",
+      "spacing": "space-y-16 md:space-y-24",
+      "footer_links": [
+        {
+          "label": "Home",
+          "route": "/"
+        },
+        {
+          "label": "Services",
+          "route": "#services"
+        },
+        {
+          "label": "About Us",
+          "route": "#about"
+        },
+        {
+          "label": "Gallery",
+          "route": "#gallery"
+        },
+        {
+          "label": "Pricing",
+          "route": "#pricing"
+        },
+        {
+          "label": "Contact",
+          "route": "#contact"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "requires_backend": false,
+    "apis": [],
+    "database": {
+      "models": []
+    },
+    "authentication": {
+      "required": false,
+      "type": "N/A",
+      "providers": [],
+      "protected_apis": null
+    },
+    "external_apis": [],
+    "file_storage": {
+      "required": false,
+      "types": [],
+      "max_size": "N/A"
+    }
+  },
+  "technical_specs": {
+    "frontend": {
+      "framework": "React",
+      "routing": "Single Page/HashNav, Router DOM",
+      "styling": "Tailwind v4 with custom glassmorphism, gold accents",
+      "state_management": "useState/useRef only",
+      "animation": "Framer Motion smooth fades, slide-ins, hover glows",
+      "dependencies": [
+        "react",
+        "react-router-dom",
+        "tailwindcss@4",
+        "framer-motion"
+      ]
+    },
+    "backend": {
+      "framework": "N/A",
+      "database": "N/A",
+      "orm": "N/A",
+      "auth": "N/A",
+      "dependencies": []
+    }
+  }
+}
